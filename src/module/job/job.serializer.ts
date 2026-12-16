@@ -98,6 +98,7 @@ const COMPLETE_FIELDS = [
   "helperFinishedAt",
   "autoCompleteAt",
   "disputeOpen",
+  "escrowCredited",
   "cancellationReason",
   "cancellationCode",
   "cancelledByRole",

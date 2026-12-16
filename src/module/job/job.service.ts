@@ -436,7 +436,12 @@ const getJobById = async (jobId: string, viewer: TViewer) => {
 
   const isOwner = idOf(job.postedBy) === String(viewer.userId);
   const isAssigned = job.assignedTo && idOf(job.assignedTo) === String(viewer.userId);
-  if (isOwner || isAssigned) return toParticipantJob(job, viewer.userId);
+  if (isOwner || isAssigned) {
+    const view = toParticipantJob(job, viewer.userId);
+    // The detail screen needs the review flags too, or it keeps offering "Review" after one was sent.
+    if (job.status !== JobStatus.COMPLETED) return view;
+    return (await attachMyReviews([view], String(viewer.userId)))[0];
+  }
 
   // Anybody else (helpers browsing): only open jobs, public view only.
   if (job.status !== JobStatus.OPEN) {
