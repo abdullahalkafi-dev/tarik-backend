@@ -147,8 +147,6 @@ export const seedHelpersAndUsers = async (categoryMap: Map<string, any>): Promis
       bio: "Professional home and office cleaning specialist with 6+ years of experience. Providing deep sanitization, eco-friendly cleaning, and move-in/out services across Casablanca.",
       coordinates: [-7.633, 33.5822], // Maârif, Casablanca
       address: "Maârif, Casablanca, Morocco",
-      rating: 4.9,
-      reviewCount: 24,
     },
     {
       phone: "+212612345672",
@@ -165,8 +163,6 @@ export const seedHelpersAndUsers = async (categoryMap: Map<string, any>): Promis
       bio: "Expert handyman and furniture assembly professional. Flat-pack assembly (IKEA, Wayfair), wall mounting, shelf installation, and general home repairs.",
       coordinates: [-7.6192, 33.5731], // Gauthier, Casablanca
       address: "Gauthier, Casablanca, Morocco",
-      rating: 4.8,
-      reviewCount: 19,
     },
     {
       phone: "+212612345673",
@@ -183,8 +179,6 @@ export const seedHelpersAndUsers = async (categoryMap: Map<string, any>): Promis
       bio: "Certified smart home & device setup specialist. Wi-Fi network configuration, smart TV mounting, security camera installation, and troubleshooting.",
       coordinates: [-6.851, 33.9993], // Agdal, Rabat
       address: "Agdal, Rabat, Morocco",
-      rating: 5.0,
-      reviewCount: 32,
     },
   ];
 
@@ -230,8 +224,8 @@ export const seedHelpersAndUsers = async (categoryMap: Map<string, any>): Promis
         helperApplicationStatus: HelperApplicationStatus.APPROVED,
         diditStatus: "Approved",
         diditDecisionReason: "Automated KYC Verification Passed",
-        rating: h.rating,
-        reviewCount: h.reviewCount,
+        rating: 0,
+        reviewCount: 0,
         applicationHistory: [
           {
             appliedAt: new Date(),
@@ -278,8 +272,6 @@ export const seedHelpersAndUsers = async (categoryMap: Map<string, any>): Promis
               address: h.address,
               city: h.city,
               language: h.language,
-              rating: h.rating,
-              reviewCount: h.reviewCount,
               pricePerHour: h.pricePerHour,
               experience: h.experience,
               serviceRadius: h.serviceRadius,
