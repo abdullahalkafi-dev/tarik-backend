@@ -1,7 +1,12 @@
 import { StatusCodes } from "http-status-codes";
 import AppError from "../errors/AppError";
+import config from "../config";
 
 export const MOROCCAN_MOBILE_REGEX = /^\+212[67]\d{8}$/;
+export const UK_MOBILE_REGEX = /^\+447\d{9}$/;
+
+/** UK numbers are accepted only when the UK is an allowed (testing) country. */
+const ukAllowed = () => /\b(GBR|GB|UK)\b/i.test(config.geo?.allowed_countries || "");
 
 /**
  * Normalizes and validates Moroccan mobile phone numbers.
@@ -23,6 +28,10 @@ export const normalizeMoroccoPhone = (input: string): string => {
 
   // Strip all non-digit characters except leading '+'
   let cleaned = input.trim().replace(/[\s\-\(\)]/g, "");
+
+  // UK mobile, international form only (a bare 07... stays Moroccan).
+  const uk = cleaned.replace(/^0044/, "+44").replace(/^\+440/, "+44");
+  if (ukAllowed() && UK_MOBILE_REGEX.test(uk)) return uk;
 
   // Convert 00212... to +212...
   if (cleaned.startsWith("00212")) {
