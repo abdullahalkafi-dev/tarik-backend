@@ -14,8 +14,8 @@ export const getAllowedOrigins = (): string[] => {
       : [];
 
   const defaults = [
-    "https://tarikapp.joura.info",
-    "https://tarikappapi.joura.info",
+    "https://3awninet.riadthreads.com",
+    "https://api-3awninet.riadthreads.com",
     "http://localhost:3000",
     "http://localhost:3001",
     "http://localhost:3002",

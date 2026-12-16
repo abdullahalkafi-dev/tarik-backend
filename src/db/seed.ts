@@ -6,7 +6,7 @@ import { HelperApplicationStatus } from "../module/user/user.interface";
 import { logger } from "../logger/logger";
 import config from "../config";
 
-// Official production categories matching https://tarikappapi.joura.info/api/v1/categories
+// Official production categories matching https://api-3awninet.riadthreads.com/api/v1/categories
 // Price guidance in MAD: starting estimates for the Moroccan market.
 // Admins tune these in Dashboard → Categories; the seed only fills empty values.
 export const PRD_CATEGORIES = [
