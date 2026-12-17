@@ -358,7 +358,8 @@ export const runSeed = async (): Promise<void> => {
     logger.info("🌱 [SEED START] Executing complete 3awniNet seed routine...");
     await seedAdmin();
     const categoryMap = await seedCategories();
-    await seedHelpersAndUsers(categoryMap);
+    // Sample accounts are opt-in, so a restart never brings back deleted test users.
+    if (process.env.SEED_TEST_ACCOUNTS === "true") await seedHelpersAndUsers(categoryMap);
     logger.info("🎉 [SEED COMPLETE] All seed routines finished successfully!\n");
   } catch (error) {
     logger.error("❌ [SEED FATAL ERROR] Seed execution failed:", error);
